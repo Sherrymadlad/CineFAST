@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="onboardingbg">#1B1B1B</color>
+    <color name="lightwhite">#F5F5F5</color>
+    <color name="buttonred">#EE0000</color>
+    <color name="lightgray">#9ca1ac</color>
+    <color name="backgroundgray">#1E293B</color>
+    <color name="footergray">#161A21</color>
+    <color name="subtlered">#dc2626</color>
+    <color name="subtlegray">#374151</color>
+    <color name="linegray">#2C3344</color>
+    <color name="textgray">#727886</color>
+</resources>
