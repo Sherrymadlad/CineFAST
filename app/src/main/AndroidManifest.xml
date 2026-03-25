@@ -11,16 +11,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.CineFAST">
         <activity
-            android:name=".SummaryScreen"
-            android:exported="false" />
-        <activity
-            android:name=".SeatSelectionScreen"
-            android:exported="false" />
-        <activity
-            android:name=".HomeScreen"
-            android:exported="false" />
-        <activity
-            android:name=".SnackScreen"
+            android:name=".MainActivity"
             android:exported="false" />
         <activity
             android:name=".OnboardingScreen"

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/black"
+    tools:context=".MainActivity">
+
+    <fragment
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:id="@+id/home_frag"
+        tools:layout="@layout/fragment_home"
+        class="com.example.cinefast.HomeFragment"/>
+
+    <fragment
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:id="@+id/seat_select_frag"
+        tools:layout="@layout/fragment_seat_selection"
+        class="com.example.cinefast.SeatSelectionFragment"/>
+
+    <fragment
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:id="@+id/snacks_frag"
+        tools:layout="@layout/fragment_snacks"
+        class="com.example.cinefast.SnacksFragment"/>
+
+    <fragment
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:id="@+id/ticket_summary_frag"
+        tools:layout="@layout/fragment_ticket_summary"
+        class="com.example.cinefast.TicketSummaryFragment"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

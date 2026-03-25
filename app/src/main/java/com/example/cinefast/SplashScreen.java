@@ -46,6 +46,7 @@ public class SplashScreen extends AppCompatActivity {
     private void nextScreen(){
         new Handler().postDelayed(()->{
             startActivity(new Intent(this,OnboardingScreen.class));
+            finish();
         },5000);
     }
 }
