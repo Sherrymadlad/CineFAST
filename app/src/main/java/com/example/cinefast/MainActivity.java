@@ -15,6 +15,7 @@ public class MainActivity extends AppCompatActivity {
     SeatSelectionFragment seatSelectionFragment;
     SnacksFragment snacksFragment;
     TicketSummaryFragment ticketSummaryFragment;
+    Movie selectedMovie;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -23,10 +24,22 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            v.setPadding(systemBars.left, 0, systemBars.right, 0);
             return insets;
         });
         init();
+    }
+
+    public void showSeatSelection(Movie movie) {
+        seatSelectionFragment.loadMovie(movie);
+        selectedMovie = movie;
+        getSupportFragmentManager().beginTransaction()
+                .hide(homeFragment)
+                .show(seatSelectionFragment)
+                .hide(snacksFragment)
+                .hide(ticketSummaryFragment)
+                .addToBackStack(null)
+                .commit();
     }
 
     private void init(){
@@ -40,7 +53,7 @@ public class MainActivity extends AppCompatActivity {
                 .hide(seatSelectionFragment)
                 .hide(snacksFragment)
                 .hide(ticketSummaryFragment)
-                .addToBackStack(null)
                 .commit();
+        selectedMovie = null;
     }
 }

@@ -27,10 +27,10 @@ public class ComingSoonFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
 
         List<Movie> movies = new ArrayList<>();
-        movies.add(new Movie("movie5", "Movie Title 5", "Genre / 120 min", "https://youtube.com/..."));
-        movies.add(new Movie("movie6", "Movie Title 6", "Genre / 130 min", "https://youtube.com/..."));
-        movies.add(new Movie("movie7", "Movie Title 7", "Genre / 115 min", "https://youtube.com/..."));
-        movies.add(new Movie("movie8", "Movie Title 8", "Genre / 140 min", "https://youtube.com/..."));
+        movies.add(new Movie("barbie", "Barbie 2", "Drama / 120 min", "https://www.youtube.com/watch?v=dQw4w9WgXcQ", true));
+        movies.add(new Movie("minecraft", "Minecraft Again", "Fantasy / 130 min", "https://www.youtube.com/watch?v=dQw4w9WgXcQ", true));
+        movies.add(new Movie("iceage", "Ice Age 999", "\uD83E\uDD76 / 115 min", "https://www.youtube.com/watch?v=dQw4w9WgXcQ", true));
+        movies.add(new Movie("bombenheimer", "Bombenheimer", "Boom / 140 min", "https://www.youtube.com/watch?v=dQw4w9WgXcQ", true));
 
         RecyclerView recyclerView = view.findViewById(R.id.moviesRecyclerView);
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));

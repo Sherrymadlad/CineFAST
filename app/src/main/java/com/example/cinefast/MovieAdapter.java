@@ -9,6 +9,7 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.button.MaterialButton;
@@ -53,9 +54,7 @@ public class MovieAdapter extends RecyclerView.Adapter<MovieAdapter.MovieViewHol
         });
 
         holder.btnBook.setOnClickListener(v -> {
-            Intent intent = new Intent(context, SeatSelectionScreen.class);
-            intent.putExtra("movie_name", movie.getName());
-            context.startActivity(intent);
+            ((MainActivity) context).showSeatSelection(movie);
         });
     }
 

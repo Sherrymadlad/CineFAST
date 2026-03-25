@@ -27,10 +27,10 @@ public class NowShowingFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
 
         List<Movie> movies = new ArrayList<>();
-        movies.add(new Movie("thedarkknight", "The Dark Knight",         "Action • 152 min", "https://www.youtube.com/watch?v=EXeTwQWrcwY"));
-        movies.add(new Movie("inception",     "Inception",               "Sci-Fi • 148 min", "https://www.youtube.com/watch?v=YoHD9XEInc0"));
-        movies.add(new Movie("interstellar",  "Interstellar",            "Sci-Fi • 169 min", "https://www.youtube.com/watch?v=zSWdZVtXT7E"));
-        movies.add(new Movie("shawshank",     "The Shawshank Redemption","Drama • 142 min",  "https://www.youtube.com/watch?v=PLl99DlL6b4"));
+        movies.add(new Movie("thedarkknight", "The Dark Knight",         "Action • 152 min", "https://www.youtube.com/watch?v=EXeTwQWrcwY", false));
+        movies.add(new Movie("inception",     "Inception",               "Sci-Fi • 148 min", "https://www.youtube.com/watch?v=YoHD9XEInc0", false));
+        movies.add(new Movie("interstellar",  "Interstellar",            "Sci-Fi • 169 min", "https://www.youtube.com/watch?v=zSWdZVtXT7E", false));
+        movies.add(new Movie("shawshank",     "The Shawshank Redemption","Drama • 142 min",  "https://www.youtube.com/watch?v=PLl99DlL6b4", false));
 
         RecyclerView recyclerView = view.findViewById(R.id.moviesRecyclerView);
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));

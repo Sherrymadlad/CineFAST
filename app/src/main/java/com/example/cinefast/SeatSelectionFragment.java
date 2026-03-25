@@ -1,64 +1,181 @@
 package com.example.cinefast;
 
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
-
-import androidx.fragment.app.Fragment;
-
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageButton;
+import android.widget.TextView;
 
-/**
- * A simple {@link Fragment} subclass.
- * Use the {@link SeatSelectionFragment#newInstance} factory method to
- * create an instance of this fragment.
- */
+import androidx.fragment.app.Fragment;
+
+import com.google.android.material.button.MaterialButton;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Set;
+
 public class SeatSelectionFragment extends Fragment {
 
-    // TODO: Rename parameter arguments, choose names that match
-    // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-    private static final String ARG_PARAM1 = "param1";
-    private static final String ARG_PARAM2 = "param2";
-
-    // TODO: Rename and change types of parameters
-    private String mParam1;
-    private String mParam2;
+    TextView tvMovieName, tvSeatCount, tvPrice;
+    ImageButton btnBack;
+    MaterialButton btnBookSeats, btnProceedSnacks, btnComingSoon, btnWatchTrailer;
+    private final Set<Integer> selectedSeats = new HashSet<>();
+    private Movie currentMovie;
 
     public SeatSelectionFragment() {
-        // Required empty public constructor
     }
 
-    /**
-     * Use this factory method to create a new instance of
-     * this fragment using the provided parameters.
-     *
-     * @param param1 Parameter 1.
-     * @param param2 Parameter 2.
-     * @return A new instance of fragment SeatSelectionFragment.
-     */
-    // TODO: Rename and change types and number of parameters
-    public static SeatSelectionFragment newInstance(String param1, String param2) {
-        SeatSelectionFragment fragment = new SeatSelectionFragment();
-        Bundle args = new Bundle();
-        args.putString(ARG_PARAM1, param1);
-        args.putString(ARG_PARAM2, param2);
-        fragment.setArguments(args);
-        return fragment;
+    public void loadMovie(Movie movie) {
+        // If same movie, just show without resetting
+        if (currentMovie != null && currentMovie.getName().equals(movie.getName())) {
+            return;
+        }
+
+        currentMovie = movie;
+        selectedSeats.clear();
+
+        if (tvMovieName != null) tvMovieName.setText(movie.getName());
+        if (tvSeatCount != null) tvSeatCount.setText(R.string.seats_0);
+        if (tvPrice != null) tvPrice.setText(R.string.price_0_pkr);
+
+        applyMovieMode(movie);
+
+        // Reset all seat buttons
+        for (int i = 1; i <= 60; i++) {
+            int seatId = getResources().getIdentifier("seat_" + i, "id", requireActivity().getPackageName());
+            MaterialButton seatButton = requireView().findViewById(seatId);
+            if (seatButton == null) continue;
+            Object tag = seatButton.getTag();
+            if (tag != null && tag.equals("booked")) continue;
+            seatButton.setBackgroundResource(R.drawable.seat_available);
+            seatButton.setEnabled(!movie.getComing()); // disable seats if coming soon
+        }
     }
 
-    @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        if (getArguments() != null) {
-            mParam1 = getArguments().getString(ARG_PARAM1);
-            mParam2 = getArguments().getString(ARG_PARAM2);
+    private void applyMovieMode(Movie movie) {
+        if (movie.getComing()) {
+            btnBookSeats.setVisibility(View.GONE);
+            btnProceedSnacks.setVisibility(View.GONE);
+            btnComingSoon.setVisibility(View.VISIBLE);
+            btnWatchTrailer.setVisibility(View.VISIBLE);
+
+            btnComingSoon.setEnabled(false);
+            btnWatchTrailer.setOnClickListener(v -> {
+                Intent intent = new Intent(Intent.ACTION_VIEW);
+                intent.setData(Uri.parse(movie.getTrailerLink()));
+                startActivity(intent);
+            });
+        } else {
+            // Normal mode
+            btnBookSeats.setVisibility(View.VISIBLE);
+            btnProceedSnacks.setVisibility(View.VISIBLE);
+            btnComingSoon.setVisibility(View.GONE);
+            btnWatchTrailer.setVisibility(View.GONE);
+
+            btnBookSeats.setEnabled(false);
+            btnProceedSnacks.setEnabled(false);
         }
     }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_seat_selection, container, false);
+    }
+
+    @Override
+    public void onViewCreated(View view, Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+
+        init(view);
+        setupSeats();
+
+        tvSeatCount.setText(R.string.seats_0);
+        tvPrice.setText(R.string.price_0_pkr);
+        btnBookSeats.setEnabled(false);
+        btnProceedSnacks.setEnabled(false);
+        btnComingSoon.setVisibility(View.GONE);
+        btnWatchTrailer.setVisibility(View.GONE);
+
+        btnBack.setOnClickListener(v ->
+                requireActivity().getOnBackPressedDispatcher().onBackPressed()
+        );
+
+        btnBookSeats.setOnClickListener(v -> {
+            Intent intent = new Intent(getActivity(), SummaryScreen.class);
+            intent.putIntegerArrayListExtra("selected_seats", new ArrayList<>(selectedSeats));
+            intent.putExtra("total_price", Integer.parseInt(
+                    tvPrice.getText().toString().replace("Price: ", "").replace("pkr", "").trim()
+            ));
+            intent.putExtra("movie_name", tvMovieName.getText().toString());
+            startActivity(intent);
+        });
+
+        btnProceedSnacks.setOnClickListener(v -> {
+            Intent intent = new Intent(getActivity(), SnackScreen.class);
+            intent.putIntegerArrayListExtra("selected_seats", new ArrayList<>(selectedSeats));
+            intent.putExtra("total_price", Integer.parseInt(
+                    tvPrice.getText().toString().replace("Price: ", "").replace("pkr", "").trim()
+            ));
+            intent.putExtra("movie_name", tvMovieName.getText().toString());
+            startActivity(intent);
+        });
+    }
+
+    private void init(View view) {
+        tvMovieName = view.findViewById(R.id.tvMovieName);
+        btnBack = view.findViewById(R.id.btnBack);
+        btnBookSeats = view.findViewById(R.id.btnBookSeats);
+        btnProceedSnacks = view.findViewById(R.id.btnProceedSnacks);
+        btnComingSoon = view.findViewById(R.id.btnComingSoon);
+        btnWatchTrailer = view.findViewById(R.id.btnWatchTrailer);
+        tvSeatCount = view.findViewById(R.id.tvSeatCount);
+        tvPrice = view.findViewById(R.id.tvPrice);
+    }
+
+    private void setupSeats() {
+        for (int i = 1; i <= 60; i++) {
+            int seatId = getResources().getIdentifier("seat_" + i, "id", requireActivity().getPackageName());
+            MaterialButton seatButton = requireView().findViewById(seatId);
+            if (seatButton == null) continue;
+
+            int finalI = i;
+
+            Object tag = seatButton.getTag();
+            if (tag != null && tag.equals("booked")) {
+                seatButton.setEnabled(false);
+            }
+
+            seatButton.setOnClickListener(v -> {
+                if (selectedSeats.contains(finalI)) {
+                    selectedSeats.remove(finalI);
+                    seatButton.setBackgroundResource(R.drawable.seat_available);
+                    int count = Integer.parseInt(tvSeatCount.getText().toString().replace("Seats: ", "").trim()) - 1;
+                    tvSeatCount.setText("Seats: " + count);
+                    tvPrice.setText("Price: " + (Integer.parseInt(
+                            tvPrice.getText().toString().replace("Price: ", "").replace("pkr", "").trim()
+                    ) - 1000));
+                    if (count == 0) {
+                        btnBookSeats.setEnabled(false);
+                        btnProceedSnacks.setEnabled(false);
+                    }
+                } else {
+                    selectedSeats.add(finalI);
+                    seatButton.setBackgroundResource(R.drawable.seat_selected);
+                    int count = Integer.parseInt(tvSeatCount.getText().toString().replace("Seats: ", "").trim()) + 1;
+                    tvSeatCount.setText("Seats: " + count);
+                    tvPrice.setText("Price: " + (Integer.parseInt(
+                            tvPrice.getText().toString().replace("Price: ", "").replace("pkr", "").trim()
+                    ) + 1000));
+                    if (count == 1) {
+                        btnBookSeats.setEnabled(true);
+                        btnProceedSnacks.setEnabled(true);
+                    }
+                }
+            });
+        }
     }
 }

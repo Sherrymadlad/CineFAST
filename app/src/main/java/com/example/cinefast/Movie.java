@@ -5,12 +5,22 @@ public class Movie {
     String name;
     String description;
     String trailerLink;
+    Boolean isComing;
 
-    public Movie(String posterLink, String name, String description, String trailerLink) {
+    public Boolean getComing() {
+        return isComing;
+    }
+
+    public Movie(String posterLink, String name, String description, String trailerLink, Boolean isComing) {
         this.posterLink = posterLink;
         this.name = name;
         this.description = description;
         this.trailerLink = trailerLink;
+        this.isComing = isComing;
+    }
+
+    public void setComing(Boolean coming) {
+        isComing = coming;
     }
 
     public String getPosterLink() {
