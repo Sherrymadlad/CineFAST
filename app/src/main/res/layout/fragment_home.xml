@@ -1,14 +1,85 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/black"
+    android:orientation="vertical"
+    android:padding="20dp"
     tools:context=".HomeFragment">
 
-    <!-- TODO: Update blank fragment layout -->
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:text="@string/hello_blank_fragment" />
+    <ImageView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/logotext"
+        android:contentDescription="@string/logotext"/>
 
-</FrameLayout>
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="25dp"
+        android:fontFamily="@font/poppins_medium"
+        android:text="@string/select_date"
+        android:textColor="@color/lightgray"
+        android:textFontWeight="500"
+        android:textSize="14sp" />
+
+    <RadioGroup
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="10dp">
+
+        <com.google.android.material.radiobutton.MaterialRadioButton
+            android:layout_width="wrap_content"
+            android:layout_height="45dp"
+            android:background="@drawable/radio_bg_selector"
+            android:paddingHorizontal="20dp"
+            android:buttonTint="@color/white"
+            android:text="@string/today"
+            android:textColor="@drawable/radio_text_selector"
+            android:gravity="center_vertical"
+            android:checked="true"
+            app:buttonTint="@drawable/radio_text_selector"
+            android:layout_marginEnd="10dp"
+            android:id="@+id/btnToday"
+            android:fontFamily="@font/poppins_medium"
+            android:textFontWeight="800"
+            />
+
+        <com.google.android.material.radiobutton.MaterialRadioButton
+            android:layout_width="wrap_content"
+            android:layout_height="45dp"
+            android:background="@drawable/radio_bg_selector"
+            android:paddingHorizontal="20dp"
+            android:buttonTint="@color/white"
+            android:text="@string/tomorrow"
+            android:textColor="@drawable/radio_text_selector"
+            android:gravity="center_vertical"
+            app:buttonTint="@drawable/radio_text_selector"
+            android:id="@+id/btnTomorrow"
+            android:fontFamily="@font/poppins_medium"
+            android:textFontWeight="800"
+            />
+
+    </RadioGroup>
+
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/tabLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        app:tabTextColor="@color/lightgray"
+        app:tabSelectedTextColor="@color/white"
+        app:tabIndicatorColor="@color/buttonred"
+        app:tabBackground="@color/black"
+        app:tabTextAppearance="@android:style/TextAppearance.Widget.TabWidget"/>
+
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/viewPager"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"/>
+
+</LinearLayout>
