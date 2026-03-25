@@ -105,23 +105,17 @@ public class SeatSelectionFragment extends Fragment {
         );
 
         btnBookSeats.setOnClickListener(v -> {
-            Intent intent = new Intent(getActivity(), SummaryScreen.class);
-            intent.putIntegerArrayListExtra("selected_seats", new ArrayList<>(selectedSeats));
-            intent.putExtra("total_price", Integer.parseInt(
-                    tvPrice.getText().toString().replace("Price: ", "").replace("pkr", "").trim()
-            ));
-            intent.putExtra("movie_name", tvMovieName.getText().toString());
-            startActivity(intent);
+            ((MainActivity) requireActivity()).showTicketSummaryDirect(
+                    Integer.parseInt(tvPrice.getText().toString().replace("Price: ", "").replace("pkr", "").trim()),
+                    new ArrayList<>(selectedSeats)
+            );
         });
 
         btnProceedSnacks.setOnClickListener(v -> {
-            Intent intent = new Intent(getActivity(), SnackScreen.class);
-            intent.putIntegerArrayListExtra("selected_seats", new ArrayList<>(selectedSeats));
-            intent.putExtra("total_price", Integer.parseInt(
-                    tvPrice.getText().toString().replace("Price: ", "").replace("pkr", "").trim()
-            ));
-            intent.putExtra("movie_name", tvMovieName.getText().toString());
-            startActivity(intent);
+            ((MainActivity) requireActivity()).showSnacks(
+                    Integer.parseInt(tvPrice.getText().toString().replace("Price: ", "").replace("pkr", "").trim()),
+                    new ArrayList<>(selectedSeats)
+            );
         });
     }
 
