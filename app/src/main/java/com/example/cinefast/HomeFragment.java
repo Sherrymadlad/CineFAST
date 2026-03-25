@@ -1,6 +1,9 @@
 package com.example.cinefast;
 
+import androidx.appcompat.app.AlertDialog;
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Bundle;
 
@@ -12,6 +15,9 @@ import androidx.viewpager2.widget.ViewPager2;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageButton;
+import android.widget.PopupMenu;
+import android.widget.Toast;
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.radiobutton.MaterialRadioButton;
@@ -24,8 +30,6 @@ import java.util.List;
 public class HomeFragment extends Fragment {
 
     MaterialRadioButton btnToday, btnTomorrow;
-    MaterialButton btnTrailer1, btnTrailer2, btnTrailer3, btnTrailer4,
-            btnBook1, btnBook2, btnBook3, btnBook4;
 
     public HomeFragment() {
         // Required empty public constructor
@@ -40,8 +44,46 @@ public class HomeFragment extends Fragment {
     @Override
     public void onViewCreated(View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        init(view);
+    }
 
-        // Radio buttons
+    private void showPopupMenu(View anchor) {
+        PopupMenu popup = new PopupMenu(requireContext(), anchor);
+        popup.getMenu().add(0, 0, 0, "View Last Booking");
+        popup.setOnMenuItemClickListener(item -> {
+            if (item.getItemId() == 0) {
+                showLastBookingDialog();
+                return true;
+            }
+            return false;
+        });
+        popup.show();
+    }
+
+    private void showLastBookingDialog() {
+        SharedPreferences prefs = requireContext().getSharedPreferences("last_booking", Context.MODE_PRIVATE);
+        String movieName = prefs.getString("movie_name", null);
+
+        AlertDialog.Builder builder = new AlertDialog.Builder(requireContext());
+        builder.setTitle("Last Booking");
+
+        if (movieName == null) {
+            builder.setMessage("No previous booking found.");
+        } else {
+            int seatCount  = prefs.getInt("seat_count", 0);
+            int totalPrice = prefs.getInt("total_price", 0);
+            String message = "Movie: " + movieName + "\n" +
+                    "Seats: " + seatCount  + "\n" +
+                    "Total Price: " + totalPrice + " PKR";
+            builder.setMessage(message);
+        }
+
+        builder.setPositiveButton("OK", (dialog, which) -> dialog.dismiss());
+        builder.show();
+    }
+    private void init(View view) {
+        btnToday    = view.findViewById(R.id.btnToday);
+        btnTomorrow = view.findViewById(R.id.btnTomorrow);
         MaterialRadioButton btnToday    = view.findViewById(R.id.btnToday);
         MaterialRadioButton btnTomorrow = view.findViewById(R.id.btnTomorrow);
 
@@ -65,18 +107,17 @@ public class HomeFragment extends Fragment {
                 case 1: tab.setText("Coming Soon"); break;
             }
         }).attach();
-    }
 
-    private void init(View view) {
-        btnToday    = view.findViewById(R.id.btnToday);
-        btnTomorrow = view.findViewById(R.id.btnTomorrow);
-        btnTrailer1 = view.findViewById(R.id.btnTrailer1);
-        btnTrailer2 = view.findViewById(R.id.btnTrailer2);
-        btnTrailer3 = view.findViewById(R.id.btnTrailer3);
-        btnTrailer4 = view.findViewById(R.id.btnTrailer4);
-        btnBook1    = view.findViewById(R.id.btnBook1);
-        btnBook2    = view.findViewById(R.id.btnBook2);
-        btnBook3    = view.findViewById(R.id.btnBook3);
-        btnBook4    = view.findViewById(R.id.btnBook4);
+        ImageButton btnMenu = view.findViewById(R.id.btnMenu);
+        btnMenu.setOnClickListener(v -> showPopupMenu(v));
+
+        view.findViewById(R.id.ivClear).setOnClickListener(v->{
+            SharedPreferences prefs = requireContext().getSharedPreferences("booked_seats", Context.MODE_PRIVATE);
+            prefs.edit().clear().apply();
+            prefs = requireContext().getSharedPreferences("last_booking", Context.MODE_PRIVATE);
+            prefs.edit().clear().apply();
+            ((MainActivity) requireContext()).resetBookedSeats();
+            Toast.makeText(requireContext(), "All bookings cleared", Toast.LENGTH_SHORT).show();
+        });
     }
 }

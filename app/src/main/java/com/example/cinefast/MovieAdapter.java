@@ -41,7 +41,6 @@ public class MovieAdapter extends RecyclerView.Adapter<MovieAdapter.MovieViewHol
         holder.tvName.setText(movie.getName());
         holder.tvDescription.setText(movie.getDescription());
 
-        // Load poster image from drawable by name
         int resId = context.getResources().getIdentifier(
                 movie.getPosterLink(), "drawable", context.getPackageName()
         );

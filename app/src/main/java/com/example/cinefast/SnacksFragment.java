@@ -5,7 +5,6 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ListView;
-import android.widget.TextView;
 
 import androidx.fragment.app.Fragment;
 
@@ -21,14 +20,9 @@ public class SnacksFragment extends Fragment {
     List<Snack> snackList;
     SnackAdapter snackAdapter;
 
-    private String movieName;
-    private int totalPrice;
-    private ArrayList<Integer> selectedSeats;
-
     public SnacksFragment() {}
 
-    public void loadData(String movieName) {
-        this.movieName = movieName;
+    public void loadData() {
         if (snackList != null) {
             for (Snack snack : snackList) snack.setQuantity(0);
             snackAdapter.notifyDataSetChanged();

@@ -25,10 +25,6 @@ public class SnackAdapter extends ArrayAdapter<Snack> {
         void onQuantityChanged();
     }
 
-    public void setOnQuantityChangedListener(OnQuantityChangedListener listener) {
-        this.listener = listener;
-    }
-
     public SnackAdapter(Context context, List<Snack> snackList) {
         super(context, 0, snackList);
         this.context = context;
@@ -52,7 +48,6 @@ public class SnackAdapter extends ArrayAdapter<Snack> {
         MaterialButton btnIncrease        = convertView.findViewById(R.id.btnIncrease);
         MaterialButton btnDecrease        = convertView.findViewById(R.id.btnDecrease);
 
-        // Set data
         int resId = context.getResources().getIdentifier(
                 snack.getPosterLink(), "drawable", context.getPackageName());
         imgSnack.setImageResource(resId);

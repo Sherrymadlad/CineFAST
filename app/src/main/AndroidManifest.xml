@@ -11,25 +11,13 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.CineFAST">
         <activity
-            android:name=".SplashScreen"
-            android:exported="false" />
-        <activity
-            android:name=".SummaryScreen"
-            android:exported="false" />
-        <activity
-            android:name=".SeatSelectionScreen"
-            android:exported="false" />
-        <activity
-            android:name=".HomeScreen"
-            android:exported="false" />
-        <activity
-            android:name=".SnackScreen"
+            android:name=".MainActivity"
             android:exported="false" />
         <activity
             android:name=".OnboardingScreen"
             android:exported="false" />
         <activity
-            android:name=".MainActivity"
+            android:name=".SplashScreen"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

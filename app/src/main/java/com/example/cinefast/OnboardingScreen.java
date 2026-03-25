@@ -29,6 +29,7 @@ public class OnboardingScreen extends AppCompatActivity {
 
         btnProceed.setOnClickListener(v->{
             startActivity(new Intent(this,MainActivity.class));
+            finish();
         });
     }
 

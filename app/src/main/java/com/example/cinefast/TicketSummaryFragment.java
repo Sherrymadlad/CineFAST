@@ -1,6 +1,8 @@
 package com.example.cinefast;
 
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.graphics.Typeface;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -31,7 +33,6 @@ public class TicketSummaryFragment extends Fragment {
     MaterialButton btnSendTicket;
     ScrollView svTicket;
 
-    // Data
     private String movieName;
     private int totalPrice;
     private ArrayList<Integer> selectedSeats;
@@ -45,7 +46,6 @@ public class TicketSummaryFragment extends Fragment {
         this.selectedSeats = selectedSeats;
         this.totalPrice = totalSeatPrice;
 
-        // Calculate snack total from list
         for (Snack snack : snacks) {
             this.totalPrice += snack.getPrice() * snack.getQuantity();
         }
@@ -65,11 +65,10 @@ public class TicketSummaryFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
         init(view);
 
-        // Populate if data was loaded before view was created
         if (movieName != null) populateData();
 
         btnBack2.setOnClickListener(v ->
-                requireActivity().getOnBackPressedDispatcher().onBackPressed()
+                ((MainActivity) requireActivity()).getOnBackPressedDispatcher().onBackPressed()
         );
     }
 
@@ -78,6 +77,13 @@ public class TicketSummaryFragment extends Fragment {
 
         String temp = totalPrice + " pkr";
         tvTotalPrice.setText(temp);
+
+        SharedPreferences prefs = requireContext().getSharedPreferences("last_booking", Context.MODE_PRIVATE);
+        prefs.edit()
+                .putString("movie_name", movieName)
+                .putInt("seat_count", selectedSeats != null ? selectedSeats.size() : 0)
+                .putInt("total_price", totalPrice)
+                .apply();
 
         switch (Objects.requireNonNull(movieName)) {
             case "The Dark Knight":
@@ -94,7 +100,6 @@ public class TicketSummaryFragment extends Fragment {
                 break;
         }
 
-        // Clear containers before re-adding rows (in case of revisit)
         layoutSeatsContainer.removeAllViews();
         layoutSnacksContainer.removeAllViews();
 
@@ -150,7 +155,6 @@ public class TicketSummaryFragment extends Fragment {
             startActivity(Intent.createChooser(shareIntent, "Share Ticket via"));
         });
 
-        // ScrollView max height cap
         int maxHeightInPx = (int) (360 * requireContext().getResources().getDisplayMetrics().density + 0.5f);
         svTicket.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
             @Override

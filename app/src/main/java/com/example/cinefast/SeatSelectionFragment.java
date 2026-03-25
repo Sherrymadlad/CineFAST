@@ -29,7 +29,6 @@ public class SeatSelectionFragment extends Fragment {
     }
 
     public void loadMovie(Movie movie) {
-        // If same movie, just show without resetting
         if (currentMovie != null && currentMovie.getName().equals(movie.getName())) {
             return;
         }
@@ -39,19 +38,40 @@ public class SeatSelectionFragment extends Fragment {
 
         if (tvMovieName != null) tvMovieName.setText(movie.getName());
         if (tvSeatCount != null) tvSeatCount.setText(R.string.seats_0);
-        if (tvPrice != null) tvPrice.setText(R.string.price_0_pkr);
+        if (tvPrice != null)     tvPrice.setText(R.string.price_0_pkr);
+        if (btnBookSeats != null)     btnBookSeats.setEnabled(false);
+        if (btnProceedSnacks != null) btnProceedSnacks.setEnabled(false);
 
         applyMovieMode(movie);
+        resetSeatButtons(movie);
+    }
 
-        // Reset all seat buttons
+    public void resetState() {
+        currentMovie = null;
+        selectedSeats.clear();
+        if (tvSeatCount != null) tvSeatCount.setText(R.string.seats_0);
+        if (tvPrice != null)     tvPrice.setText(R.string.price_0_pkr);
+        if (btnBookSeats != null)     btnBookSeats.setEnabled(false);
+        if (btnProceedSnacks != null) btnProceedSnacks.setEnabled(false);
+    }
+
+    private void resetSeatButtons(Movie movie) {
+        if (getView() == null) return;
+
+        Set<Integer> bookedSeats = ((MainActivity) requireActivity()).getBookedSeatsForMovie(movie.getName());
+
         for (int i = 1; i <= 60; i++) {
             int seatId = getResources().getIdentifier("seat_" + i, "id", requireActivity().getPackageName());
             MaterialButton seatButton = requireView().findViewById(seatId);
             if (seatButton == null) continue;
-            Object tag = seatButton.getTag();
-            if (tag != null && tag.equals("booked")) continue;
-            seatButton.setBackgroundResource(R.drawable.seat_available);
-            seatButton.setEnabled(!movie.getComing()); // disable seats if coming soon
+
+            if (bookedSeats.contains(i)) {
+                seatButton.setBackgroundResource(R.drawable.seat_booked);
+                seatButton.setEnabled(false);
+            } else {
+                seatButton.setBackgroundResource(R.drawable.seat_available);
+                seatButton.setEnabled(!movie.getComing());
+            }
         }
     }
 
@@ -69,7 +89,6 @@ public class SeatSelectionFragment extends Fragment {
                 startActivity(intent);
             });
         } else {
-            // Normal mode
             btnBookSeats.setVisibility(View.VISIBLE);
             btnProceedSnacks.setVisibility(View.VISIBLE);
             btnComingSoon.setVisibility(View.GONE);
@@ -101,7 +120,7 @@ public class SeatSelectionFragment extends Fragment {
         btnWatchTrailer.setVisibility(View.GONE);
 
         btnBack.setOnClickListener(v ->
-                requireActivity().getOnBackPressedDispatcher().onBackPressed()
+                ((MainActivity) requireActivity()).getOnBackPressedDispatcher().onBackPressed()
         );
 
         btnBookSeats.setOnClickListener(v -> {
@@ -137,11 +156,6 @@ public class SeatSelectionFragment extends Fragment {
             if (seatButton == null) continue;
 
             int finalI = i;
-
-            Object tag = seatButton.getTag();
-            if (tag != null && tag.equals("booked")) {
-                seatButton.setEnabled(false);
-            }
 
             seatButton.setOnClickListener(v -> {
                 if (selectedSeats.contains(finalI)) {
