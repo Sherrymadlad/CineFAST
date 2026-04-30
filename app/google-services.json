@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "865193914317",
+    "project_id": "cinefast-9dd60",
+    "storage_bucket": "cinefast-9dd60.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:865193914317:android:1176c1fc368c83d14ade84",
+        "android_client_info": {
+          "package_name": "com.example.cinefast"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAnoFACv4gp_yHt5BqOUIG_6L1VJ87xhQk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
