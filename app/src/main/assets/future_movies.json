@@ -1,0 +1,30 @@
+[
+  {
+    "posterLink": "barbie",
+    "name": "Barbie 2",
+    "description": "Drama • 120 min",
+    "trailerLink": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    "isComing": true
+  },
+  {
+    "posterLink": "minecraft",
+    "name": "Minecraft Again",
+    "description": "Fantasy • 130 min",
+    "trailerLink": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    "isComing": true
+  },
+  {
+    "posterLink": "iceage",
+    "name": "Ice Age 999",
+    "description": "Comedy • 115 min",
+    "trailerLink": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    "isComing": true
+  },
+  {
+    "posterLink": "bombenheimer",
+    "name": "Bombenheimer",
+    "description": "Boom • 140 min",
+    "trailerLink": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    "isComing": true
+  }
+]

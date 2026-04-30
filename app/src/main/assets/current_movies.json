@@ -1,0 +1,30 @@
+[
+  {
+    "posterLink": "thedarkknight",
+    "name": "The Dark Knight",
+    "description": "Action • 152 min",
+    "trailerLink": "https://www.youtube.com/watch?v=EXeTwQWrcwY",
+    "isComing": false
+  },
+  {
+    "posterLink": "inception",
+    "name": "Inception",
+    "description": "Sci-Fi • 148 min",
+    "trailerLink": "https://www.youtube.com/watch?v=YoHD9XEInc0",
+    "isComing": false
+  },
+  {
+    "posterLink": "interstellar",
+    "name": "Interstellar",
+    "description": "Sci-Fi • 169 min",
+    "trailerLink": "https://www.youtube.com/watch?v=zSWdZVtXT7E",
+    "isComing": false
+  },
+  {
+    "posterLink": "shawshank",
+    "name": "The Shawshank Redemption",
+    "description": "Drama • 142 min",
+    "trailerLink": "https://www.youtube.com/watch?v=PLl99DlL6b4",
+    "isComing": false
+  }
+]

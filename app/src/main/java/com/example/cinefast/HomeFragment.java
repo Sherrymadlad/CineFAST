@@ -31,7 +31,6 @@ import java.util.List;
 public class HomeFragment extends Fragment {
 
     MaterialRadioButton btnToday, btnTomorrow;
-    private FirebaseAuth mAuth;
 
     public HomeFragment() {
         // Required empty public constructor
@@ -84,7 +83,6 @@ public class HomeFragment extends Fragment {
         builder.show();
     }
     private void init(View view) {
-        mAuth = FirebaseAuth.getInstance();
         btnToday    = view.findViewById(R.id.btnToday);
         btnTomorrow = view.findViewById(R.id.btnTomorrow);
         MaterialRadioButton btnToday    = view.findViewById(R.id.btnToday);
@@ -113,27 +111,5 @@ public class HomeFragment extends Fragment {
 
         ImageButton btnMenu = view.findViewById(R.id.btnMenu);
         btnMenu.setOnClickListener(v -> showPopupMenu(v));
-
-        view.findViewById(R.id.ivClear).setOnClickListener(v->{
-            SharedPreferences prefs = requireContext().getSharedPreferences("booked_seats", Context.MODE_PRIVATE);
-            prefs.edit().clear().apply();
-            prefs = requireContext().getSharedPreferences("last_booking", Context.MODE_PRIVATE);
-            prefs.edit().clear().apply();
-
-            ((MainActivity) requireContext()).resetBookedSeats();
-            Toast.makeText(requireContext(), "All bookings cleared", Toast.LENGTH_SHORT).show();
-        });
-
-        view.findViewById(R.id.ivLogout).setOnClickListener(v->{
-            SharedPreferences prefs = requireContext().getSharedPreferences("cinefast_session_pref",Context.MODE_PRIVATE);
-            prefs.edit().clear().apply();
-
-            mAuth.signOut();
-
-            Toast.makeText(requireContext(), "User logged out!", Toast.LENGTH_SHORT).show();
-
-            startActivity(new Intent(requireContext(), LoginActivity.class));
-            requireActivity().finish();
-        });
     }
 }

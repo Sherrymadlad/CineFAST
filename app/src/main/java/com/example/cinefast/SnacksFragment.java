@@ -17,8 +17,11 @@ public class SnacksFragment extends Fragment {
 
     MaterialButton btnConfirm;
     ListView snacksListView;
+
     List<Snack> snackList;
     SnackAdapter snackAdapter;
+
+    SnackDatabaseHelper dbHelper;
 
     public SnacksFragment() {}
 
@@ -39,14 +42,12 @@ public class SnacksFragment extends Fragment {
     public void onViewCreated(View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        btnConfirm    = view.findViewById(R.id.btnConfirm);
+        btnConfirm = view.findViewById(R.id.btnConfirm);
         snacksListView = view.findViewById(R.id.snacksListView);
 
-        snackList = new ArrayList<>();
-        snackList.add(new Snack("popcorn",  "Popcorn",    "Large Buttered",  750,  0));
-        snackList.add(new Snack("nachos",   "Nachos",     "With Cheese Dip", 1200, 0));
-        snackList.add(new Snack("softdrink","Soft Drink", "Large Any Flavor", 300, 0));
-        snackList.add(new Snack("candymix", "Candy Mix",  "Assorted Candies", 1500, 0));
+        dbHelper = new SnackDatabaseHelper(requireContext());
+
+        snackList = dbHelper.getAllSnacks();
 
         snackAdapter = new SnackAdapter(requireContext(), snackList);
         snacksListView.setAdapter(snackAdapter);

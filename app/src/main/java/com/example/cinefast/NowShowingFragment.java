@@ -9,6 +9,10 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -26,14 +30,58 @@ public class NowShowingFragment extends Fragment {
     public void onViewCreated(View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        List<Movie> movies = new ArrayList<>();
-        movies.add(new Movie("thedarkknight", "The Dark Knight",         "Action • 152 min", "https://www.youtube.com/watch?v=EXeTwQWrcwY", false));
-        movies.add(new Movie("inception",     "Inception",               "Sci-Fi • 148 min", "https://www.youtube.com/watch?v=YoHD9XEInc0", false));
-        movies.add(new Movie("interstellar",  "Interstellar",            "Sci-Fi • 169 min", "https://www.youtube.com/watch?v=zSWdZVtXT7E", false));
-        movies.add(new Movie("shawshank",     "The Shawshank Redemption","Drama • 142 min",  "https://www.youtube.com/watch?v=PLl99DlL6b4", false));
+        List<Movie> movies = getMoviesFromJSON();
 
         RecyclerView recyclerView = view.findViewById(R.id.moviesRecyclerView);
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
         recyclerView.setAdapter(new MovieAdapter(getContext(), movies));
+    }
+
+    private List<Movie> getMoviesFromJSON() {
+
+        List<Movie> movieList = new ArrayList<>();
+
+        try {
+            String json = loadJSONFromAssets();
+
+            JSONArray array = new JSONArray(json);
+
+            for (int i = 0; i < array.length(); i++) {
+
+                JSONObject obj = array.getJSONObject(i);
+
+                Movie movie = new Movie(
+                        obj.getString("posterLink"),
+                        obj.getString("name"),
+                        obj.getString("description"),
+                        obj.getString("trailerLink"),
+                        obj.getBoolean("isComing")
+                );
+
+                movieList.add(movie);
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return movieList;
+    }
+
+    private String loadJSONFromAssets() {
+        try {
+            InputStream is = requireContext().getAssets().open("current_movies.json");
+            int size = is.available();
+
+            byte[] buffer = new byte[size];
+            is.read(buffer);
+            is.close();
+
+            return new String(buffer, "UTF-8");
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
     }
 }

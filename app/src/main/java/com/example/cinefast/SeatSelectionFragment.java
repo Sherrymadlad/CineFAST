@@ -7,6 +7,8 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
+import android.widget.ProgressBar;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.fragment.app.Fragment;
@@ -24,6 +26,7 @@ public class SeatSelectionFragment extends Fragment {
     MaterialButton btnBookSeats, btnProceedSnacks, btnComingSoon, btnWatchTrailer;
     private final Set<Integer> selectedSeats = new HashSet<>();
     private Movie currentMovie;
+    RelativeLayout rlSeats;
 
     public SeatSelectionFragment() {
     }
@@ -58,21 +61,38 @@ public class SeatSelectionFragment extends Fragment {
     private void resetSeatButtons(Movie movie) {
         if (getView() == null) return;
 
-        Set<Integer> bookedSeats = ((MainActivity) requireActivity()).getBookedSeatsForMovie(movie.getName());
+        ProgressBar progressBar = requireView().findViewById(R.id.progressBar);
+        progressBar.setVisibility(View.VISIBLE);
+        rlSeats.setVisibility(View.GONE);
 
-        for (int i = 1; i <= 60; i++) {
-            int seatId = getResources().getIdentifier("seat_" + i, "id", requireActivity().getPackageName());
-            MaterialButton seatButton = requireView().findViewById(seatId);
-            if (seatButton == null) continue;
+        ((MainActivity) requireActivity())
+                .getBookedSeatsForMovie(movie.getName(), bookedSeats -> {
 
-            if (bookedSeats.contains(i)) {
-                seatButton.setBackgroundResource(R.drawable.seat_booked);
-                seatButton.setEnabled(false);
-            } else {
-                seatButton.setBackgroundResource(R.drawable.seat_available);
-                seatButton.setEnabled(!movie.getComing());
-            }
-        }
+                    if (getView() == null) return;
+
+                    progressBar.setVisibility(View.GONE);
+                    rlSeats.setVisibility(View.VISIBLE);
+
+                    for (int i = 1; i <= 60; i++) {
+
+                        int seatId = getResources().getIdentifier(
+                                "seat_" + i,
+                                "id",
+                                requireActivity().getPackageName()
+                        );
+
+                        MaterialButton seatButton = requireView().findViewById(seatId);
+                        if (seatButton == null) continue;
+
+                        if (bookedSeats.contains(i)) {
+                            seatButton.setBackgroundResource(R.drawable.seat_booked);
+                            seatButton.setEnabled(false);
+                        } else {
+                            seatButton.setBackgroundResource(R.drawable.seat_available);
+                            seatButton.setEnabled(!movie.getComing());
+                        }
+                    }
+                });
     }
 
     private void applyMovieMode(Movie movie) {
@@ -147,6 +167,7 @@ public class SeatSelectionFragment extends Fragment {
         btnWatchTrailer = view.findViewById(R.id.btnWatchTrailer);
         tvSeatCount = view.findViewById(R.id.tvSeatCount);
         tvPrice = view.findViewById(R.id.tvPrice);
+        rlSeats = view.findViewById(R.id.rlSeats);
     }
 
     private void setupSeats() {

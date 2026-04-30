@@ -53,7 +53,15 @@
             android:layout_marginTop="120dp"
             android:contentDescription="@string/screen"/>
 
+        <ProgressBar
+            android:id="@+id/progressBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:visibility="gone"/>
+
         <RelativeLayout
+            android:id="@+id/rlSeats"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="-25dp">
@@ -115,11 +123,10 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 app:backgroundTint="@null"
-                android:background="@drawable/seat_booked"
+                android:background="@drawable/seat_available"
                 android:layout_marginStart="58dp"
                 android:layout_marginTop="32dp"
                 android:layout_marginEnd="8dp"
-                android:tag="booked"
                 />
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/seat_8"
@@ -176,11 +183,10 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 app:backgroundTint="@null"
-                android:background="@drawable/seat_booked"
+                android:background="@drawable/seat_available"
                 android:layout_toEndOf="@+id/seat_12"
                 android:layout_marginTop="32dp"
                 android:layout_marginEnd="8dp"
-                android:tag="booked"
                 />
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/seat_14"
@@ -378,22 +384,20 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 app:backgroundTint="@null"
-                android:background="@drawable/seat_booked"
+                android:background="@drawable/seat_available"
                 android:layout_toEndOf="@+id/seat_32"
                 android:layout_marginTop="128dp"
                 android:layout_marginEnd="8dp"
-                android:tag="booked"
                 />
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/seat_34"
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 app:backgroundTint="@null"
-                android:background="@drawable/seat_booked"
+                android:background="@drawable/seat_available"
                 android:layout_toEndOf="@+id/seat_33"
                 android:layout_marginTop="128dp"
                 android:layout_marginEnd="52dp"
-                android:tag="booked"
                 />
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/seat_35"
@@ -451,11 +455,10 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 app:backgroundTint="@null"
-                android:background="@drawable/seat_booked"
+                android:background="@drawable/seat_available"
                 android:layout_toEndOf="@+id/seat_39"
                 android:layout_marginTop="160dp"
                 android:layout_marginEnd="8dp"
-                android:tag="booked"
                 />
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/seat_41"
@@ -583,22 +586,20 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 app:backgroundTint="@null"
-                android:background="@drawable/seat_booked"
+                android:background="@drawable/seat_available"
                 android:layout_toEndOf="@+id/seat_52"
                 android:layout_marginTop="192dp"
                 android:layout_marginEnd="8dp"
-                android:tag="booked"
                 />
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/seat_54"
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 app:backgroundTint="@null"
-                android:background="@drawable/seat_booked"
+                android:background="@drawable/seat_available"
                 android:layout_toEndOf="@+id/seat_53"
                 android:layout_marginTop="192dp"
                 android:layout_marginEnd="52dp"
-                android:tag="booked"
                 />
 
             <com.google.android.material.button.MaterialButton

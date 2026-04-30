@@ -24,6 +24,15 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Objects;
 
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
+import java.util.Random;
+
 public class TicketSummaryFragment extends Fragment {
 
     TextView tvMovieName, tvTotalPrice;
@@ -37,6 +46,8 @@ public class TicketSummaryFragment extends Fragment {
     private int totalPrice;
     private ArrayList<Integer> selectedSeats;
     ArrayList<Snack> snacks;
+    private FirebaseAuth mAuth;
+    private DatabaseReference mDatabase;
 
     public TicketSummaryFragment() {}
 
@@ -78,12 +89,32 @@ public class TicketSummaryFragment extends Fragment {
         String temp = totalPrice + " pkr";
         tvTotalPrice.setText(temp);
 
-        SharedPreferences prefs = requireContext().getSharedPreferences("last_booking", Context.MODE_PRIVATE);
-        prefs.edit()
-                .putString("movie_name", movieName)
-                .putInt("seat_count", selectedSeats != null ? selectedSeats.size() : 0)
-                .putInt("total_price", totalPrice)
-                .apply();
+        String userId = mAuth.getCurrentUser().getUid();
+        String bookingId = mDatabase.child("bookings").child(userId).push().getKey();
+
+        long now = System.currentTimeMillis();
+        long pastLimit = now - (2L * 24 * 60 * 60 * 1000);
+        long futureLimit = now + (4L * 24 * 60 * 60 * 1000);
+        long randomTime = pastLimit + (long) (new Random().nextDouble() * (futureLimit - pastLimit));
+        String dateTime = new SimpleDateFormat(
+                "yyyy-MM-dd HH:mm",
+                Locale.getDefault()
+        ).format(new Date(randomTime));
+
+        BookingModel booking = new BookingModel(
+                movieName,
+                selectedSeats,
+                totalPrice,
+                dateTime,
+                bookingId
+        );
+
+        if (bookingId != null) {
+            mDatabase.child("bookings")
+                    .child(userId)
+                    .child(bookingId)
+                    .setValue(booking);
+        }
 
         switch (Objects.requireNonNull(movieName)) {
             case "The Dark Knight":
@@ -276,6 +307,9 @@ public class TicketSummaryFragment extends Fragment {
     }
 
     private void init(View view) {
+        mAuth = FirebaseAuth.getInstance();
+        mDatabase = FirebaseDatabase.getInstance().getReference();
+
         tvMovieName           = view.findViewById(R.id.tvMovieName);
         tvTotalPrice          = view.findViewById(R.id.tvTotalPrice);
         ivMoviePic            = view.findViewById(R.id.ivMoviePic);

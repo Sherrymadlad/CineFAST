@@ -55,7 +55,6 @@
     <string name="logo">Logo</string>
     <string name="header2">header2</string>
     <string name="header3">header3</string>
-    <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="coming_soon">Coming Soon</string>
     <string name="watch_trailer">Watch Trailer</string>
@@ -73,4 +72,14 @@
     <string name="confirm_password">Confirm Password</string>
     <string name="name">Name</string>
     <string name="enter_your_name">Enter your name</string>
+    <string name="home">Home</string>
+    <string name="my_bookings">My Bookings</string>
+    <string name="logout">Logout</string>
+    <string name="navigation_drawer_open">Open navigation drawer</string>
+    <string name="navigation_drawer_close">Close navigation drawer</string>
+    <string name="app_logo">App Logo</string>
+    <string name="cinefast">CineFAST</string>
+    <string name="account">Account</string>
+    <string name="search">Search</string>
+    <string name="ex">❌</string>
 </resources>
